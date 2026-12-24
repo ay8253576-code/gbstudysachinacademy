@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "DonatedBatch": {
+      "title": "DonatedBatch",
+      "description": "Metadata for a community-donated Sachin Academy batch (strictly non-PII).",
+      "type": "object",
+      "properties": {
+        "batchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "courseThumbnail": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 450
+        },
+        "faculty": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "endDate": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "donorLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lectureCount": {
+          "type": "integer"
+        },
+        "noteCount": {
+          "type": "integer"
+        },
+        "subjectCount": {
+          "type": "integer"
+        },
+        "packCount": {
+          "type": "integer"
+        },
+        "donatedAt": {
+          "type": "number"
+        },
+        "isArchived": {
+          "type": "boolean"
+        },
+        "subjects": {
+          "type": "array",
+          "description": "Bounded list (max 80) of subject metadata maps."
+        },
+        "liveVideos": {
+          "type": "array",
+          "description": "Bounded list (max 25) of live/upcoming lecture maps."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "batchId",
+        "courseName",
+        "courseThumbnail",
+        "category",
+        "description",
+        "language",
+        "donorLabel",
+        "ownerUid",
+        "lectureCount",
+        "noteCount",
+        "subjectCount",
+        "packCount",
+        "donatedAt",
+        "isArchived",
+        "subjects",
+        "liveVideos",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TopicPack": {
+      "title": "TopicPack",
+      "description": "Chunked native Firestore list (max 25 lectures) for a subject topic inside a donated batch.",
+      "type": "object",
+      "properties": {
+        "batchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "topicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "topicName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "topicLogo": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "sortingParam": {
+          "type": "number"
+        },
+        "packIndex": {
+          "type": "integer"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lectures": {
+          "type": "array",
+          "description": "Bounded native list (max 25) of sanitized lecture maps (no tokens or PII)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "batchId",
+        "subjectId",
+        "topicId",
+        "topicName",
+        "packIndex",
+        "ownerUid",
+        "lectures",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreference": {
+      "title": "UserPreference",
+      "description": "Private owner-only user preferences and enrolled batch IDs.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "enrolledBatchIds": {
+          "type": "array",
+          "description": "Bounded list (max 150) of enrolled batch ID strings."
+        },
+        "defaultSpeed": {
+          "type": "number"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["LIGHT", "DARK", "SYSTEM"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "enrolledBatchIds",
+        "defaultSpeed",
+        "theme",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Read-only admin marker document (managed exclusively out-of-band).",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/donated_batches/{batchId}": {
+      "schema": { "$ref": "#/entities/DonatedBatch" },
+      "description": "Shared non-PII donated batch metadata. Public read for active batches; verified owner/admin writes."
+    },
+    "/donated_batches/{batchId}/topic_packs/{packId}": {
+      "schema": { "$ref": "#/entities/TopicPack" },
+      "description": "Chunked topic lecture packs under a donated batch. Read gated by parent isArchived == false."
+    },
+    "/user_preferences/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreference" },
+      "description": "Owner-isolated user preferences and enrolled batch IDs."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Protected admin role lookup documents (client writes denied)."
+    }
+  }
+}
